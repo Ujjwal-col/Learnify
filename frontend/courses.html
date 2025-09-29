@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Courses | Learnify</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    /* Custom styles for the Courses page */
+    .course-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 25px;
+      margin-top: 30px;
+    }
+
+    .course-card {
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(5px);
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+      color: #fff;
+      transition: transform 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .course-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .course-card h4 {
+      font-size: 20px;
+      margin-bottom: 10px;
+      color: #ffeb3b;
+    }
+
+    .course-card .video-container {
+      width: 100%;
+      height: 180px;
+      margin-bottom: 15px;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .course-card .video-container iframe {
+      width: 100%;
+      height: 100%;
+    }
+
+    .course-card p {
+      font-size: 14px;
+      margin-bottom: 15px;
+      color: rgba(255, 255, 255, 0.8);
+      flex-grow: 1; /* Pushes the button to the bottom */
+    }
+
+    .course-card button {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s ease, transform 0.2s ease;
+      margin-top: 10px;
+    }
+
+    .course-card .status-free {
+      background: #76c464; /* Green */
+      color: white;
+    }
+    .course-card .status-free:hover {
+      background: #5b9e4a;
+    }
+
+    .course-card .status-purchased {
+      background: #2575fc; /* Blue */
+      color: white;
+    }
+    .course-card .status-purchased:hover {
+      background: #1a51c4;
+    }
+
+    /* Message for successful purchase/access */
+    .access-message {
+      padding: 15px;
+      background: #ffeb3b;
+      color: #333;
+      border-radius: 8px;
+      margin-top: 20px;
+      font-weight: bold;
+      text-align: center;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <!-- Sidebar structure from index.html (ensure this matches) -->
+  <div class="sidebar">
+    <h2 class="logo">LEARNIFY</h2>
+    <ul>
+      <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+      <li><a href="courses.html" class="active"><i class="fas fa-book"></i> My Course</a></li>
+      <li><a href="quiz.html"><i class="fas fa-question-circle"></i> My Quiz</a></li>
+      <li><a href="todo.html"><i class="fas fa-list"></i> To Do List</a></li>
+      <li><a href="support.html"><i class="fas fa-headset"></i> Support</a></li>
+      <li><a href="feedback.html"><i class="fas fa-comment-dots"></i> Feedback</a></li>
+    </ul>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main-content">
+    <div class="topbar">
+      <!-- Minimal Topbar for Courses Page -->
+      <h1>Course Enrollment</h1>
+    </div>
+
+    <div id="accessMessage" class="access-message"></div>
+
+    <div class="course-grid">
+      <!-- Course 1: Science Foundation -->
+      <div class="course-card" data-course-id="science-foundations" data-video-id="fW8amLhK87s">
+        <h4>Science Foundations: Physics & Chemistry</h4>
+        <div class="video-container">
+          <!-- Placeholder YouTube Video (Physics) -->
+          <iframe src="https://www.youtube.com/embed/fW8amLhK87s" frameborder="0" allowfullscreen></iframe>
+        </div>
+        <p>Master the basics of Newtonian Physics and essential chemical reactions. Perfect for building a strong base.</p>
+        <button class="status-free" onclick="simulatePurchase('science-foundations')">Buy Now (Demo $9.99)</button>
+      </div>
+
+      <!-- Course 2: Advanced Algebra -->
+      <div class="course-card" data-course-id="advanced-algebra" data-video-id="lY9S88F0-l4">
+        <h4>Advanced Algebra: Equations & Functions</h4>
+        <div class="video-container">
+          <!-- Placeholder YouTube Video (Maths) -->
+          <iframe src="https://www.youtube.com/embed/lY9S88F0-l4" frameborder="0" allowfullscreen></iframe>
+        </div>
+        <p>Dive deep into complex equations, linear algebra, and advanced function theory for higher grades.</p>
+        <button class="status-free" onclick="simulatePurchase('advanced-algebra')">Buy Now (Demo $12.99)</button>
+      </div>
+
+      <!-- Course 3: World History Timeline -->
+      <div class="course-card" data-course-id="world-history" data-video-id="vH-0p1j_j2M">
+        <h4>World History: Ancient Civilizations</h4>
+        <div class="video-container">
+          <!-- Placeholder YouTube Video (History) -->
+          <iframe src="https://www.youtube.com/embed/vH-0p1j_j2M" frameborder="0" allowfullscreen></iframe>
+        </div>
+        <p>Explore major historical events from Mesopotamia to the Renaissance. Essential historical knowledge.</p>
+        <button class="status-free" onclick="simulatePurchase('world-history')">Buy Now (Demo $7.99)</button>
+      </div>
+
+      <!-- Course 4: Introduction to AI/ML -->
+      <div class="course-card" data-course-id="intro-ai" data-video-id="k_l0nE191y4">
+        <h4>Introduction to AI and Machine Learning</h4>
+        <div class="video-container">
+          <!-- Placeholder YouTube Video (AI/ML) -->
+          <iframe src="https://www.youtube.com/embed/k_l0nE191y4" frameborder="0" allowfullscreen></iframe>
+        </div>
+        <p>A beginners guide to understanding neural networks, algorithms, and how AI works behind the scenes.</p>
+        <button class="status-free" onclick="simulatePurchase('intro-ai')">Buy Now (Demo $15.99)</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

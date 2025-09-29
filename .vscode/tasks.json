@@ -1,0 +1,48 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Run Django Backend (8000)",
+            "type": "shell",
+            "command": "python manage.py runserver 8000",
+            "group": "build",
+            "isBackground": true,
+            "presentation": {
+                "reveal": "always",
+                "panel": "new"
+            },
+"options": {
+        "cwd": "D:\\Learnify\\LearnifyBackend"  // <-- DIRECTORY CHANGED TO YOUR SPECIFIC PATH
+    },
+            "problemMatcher": []
+        },
+       {
+    "label": "Open Frontend (5500)",
+    "type": "shell",
+    // Ensure this command correctly opens your index.html file
+    "command": "start http://127.0.0.1:5500/index.html", 
+    "group": "build",
+    "dependsOn": "Run Django Backend (8000)",
+    "runOptions": {
+        "instanceLimit": 1
+    },
+    "problemMatcher": []
+},
+
+        {
+            "label": "Start Full Project",
+            "dependsOn": [
+                "Run Django Backend (8000)",
+                "Open Frontend (5500)"
+            ],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "presentation": {
+                "reveal": "always"
+            },
+            "problemMatcher": []
+        }
+    ]
+}
